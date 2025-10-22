@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase - Premium E-Commerce</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header id="main-header">
+    <div class="logo">ShopEase</div>
+    <nav>
+      <select id="categorySelect">
+        <option value="all">All Categories</option>
+        <option value="Clothes">Clothes</option>
+        <option value="Accessories">Accessories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Footwear">Footwear</option>
+      </select>
+
+      <select id="priceRange">
+        <option value="all">All Prices</option>
+        <option value="low">Below ₹1000</option>
+        <option value="mid">₹1000 - ₹5000</option>
+        <option value="high">Above ₹5000</option>
+      </select>
+
+      <input type="text" id="searchInput" placeholder="Search products..." />
+
+      <select id="sortSelect">
+        <option value="">Sort By</option>
+        <option value="priceAsc">Price: Low to High</option>
+        <option value="priceDesc">Price: High to Low</option>
+      </select>
+
+      <button id="favBtn">❤️ Favourites (<span id="favCount">0</span>)</button>
+      <button id="cartBtn">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="productGrid"></section>
+  </main>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Your Cart</h2>
+      <ul id="cartItems"></ul>
+      <p id="cartTotal"></p>
+      <button id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Favourites Modal -->
+  <div id="favModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Your Favourites</h2>
+      <ul id="favItems"></ul>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Checkout</h2>
+      <form id="checkoutForm">
+        <input type="text" id="fullName" placeholder="Full Name" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="text" id="address" placeholder="Address" required />
+        <button type="submit">Continue to Review</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div id="reviewModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Review Your Order</h2>
+      <div id="orderSummary"></div>
+      <button id="placeOrderBtn">✅ Place Order</button>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="paymentModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Select Payment Method</h2>
+      <form id="paymentForm">
+        <label><input type="radio" name="payment" value="UPI" required /> UPI</label><br>
+        <label><input type="radio" name="payment" value="Credit/Debit Card" /> Credit / Debit Card</label><br>
+        <label><input type="radio" name="payment" value="Cash on Delivery" /> Cash on Delivery</label><br><br>
+        <input type="text" id="upiId" placeholder="Enter UPI ID (if selected)" style="display:none;" />
+        <input type="text" id="cardNum" placeholder="Enter Card Number" style="display:none;" maxlength="16" />
+        <button type="submit">Confirm & Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div id="orderConfirmModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>🎉 Order Placed Successfully!</h2>
+      <p id="orderMsg"></p>
+      <button id="closeOrderBtn">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
